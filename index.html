@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>看看你会生一个什么样的小孩 · 16型未来宝宝人格测试</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <button type="button" class="brand" id="btnHome" aria-label="返回首页">
+        <span class="brand-stamp">BB-16</span>
+        <span class="brand-name">看看你会生一个什么样的小孩</span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" class="ghost-btn" id="btnOpenDex">16型图鉴</button>
+        <button type="button" class="ghost-btn ai-badge-btn" id="btnOpenAiModal">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span>AI 引擎</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 视图 1：首页 -->
+    <main class="view active" id="viewLanding">
+      <section class="hero-card">
+        <div class="ticket-header">
+          <span class="mono-tag">FUTURE KID PROFILE · 16 TYPES</span>
+          <span class="mono-tag">12 题 · 约 60 秒</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              看看你会生一个<br />
+              <span class="title-accent">什么样的小孩</span>
+            </h1>
+            <p class="hero-desc">
+              像 MBTI 一样，通过 12 道生活情境题，从「社交能量、脑洞逻辑、情绪温度、生活节奏」四个维度，推演你未来小孩的专属人格代号、5 岁名场面与隐藏天赋。
+            </p>
+
+            <!-- 可选设置区 -->
+            <div class="setup-box">
+              <div class="setup-row">
+                <label class="field">
+                  <span class="field-label">你的称呼（选填）</span>
+                  <input type="text" id="inputParentA" maxlength="10" placeholder="比如：老江" />
+                </label>
+                <label class="field">
+                  <span class="field-label">另一半称呼（选填）</span>
+                  <input type="text" id="inputParentB" maxlength="10" placeholder="可不填" />
+                </label>
+              </div>
+              <div class="gender-row">
+                <span class="field-label">盲盒偏好</span>
+                <div class="segmented" role="radiogroup" aria-label="宝宝性别偏好">
+                  <button type="button" class="seg-btn active" data-gender="random">随机开盲盒</button>
+                  <button type="button" class="seg-btn" data-gender="girl">想测女儿</button>
+                  <button type="button" class="seg-btn" data-gender="boy">想测儿子</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="primary-btn" id="btnStart">
+                <span>开始测一测</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="secondary-btn" id="btnQuickDemo">先看个结果示例</button>
+            </div>
+          </div>
+
+          <!-- 右侧示例档案卡预览 -->
+          <div class="hero-preview" aria-label="热门宝宝类型预览">
+            <div class="preview-card" id="previewCard">
+              <div class="preview-card-top">
+                <span class="mono-tag" id="previewCode">SWHF</span>
+                <span class="preview-stamp">样本档案</span>
+              </div>
+              <div class="preview-avatar" id="previewAvatar"></div>
+              <div class="preview-title" id="previewTitle">剧组野生小导演</div>
+              <div class="preview-quote" id="previewQuote">“五岁就开始给全家排戏，连家里的猫都要听他讲走位。”</div>
+              <div class="preview-tags" id="previewTags"></div>
+              <div class="preview-switcher" id="previewSwitcher"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四个维度说明条 -->
+        <div class="dimension-strip">
+          <div class="dim-pill">
+            <span class="dim-letters">S / Q</span>
+            <span class="dim-text">社牛太阳 vs 安静观察家</span>
+          </div>
+          <div class="dim-pill">
+            <span class="dim-letters">W / L</span>
+            <span class="dim-text">脑洞大王 vs 小小逻辑控</span>
+          </div>
+          <div class="dim-pill">
+            <span class="dim-letters">H / C</span>
+            <span class="dim-text">贴心暖宝 vs 酷盖反骨仔</span>
+          </div>
+          <div class="dim-pill">
+            <span class="dim-letters">F / P</span>
+            <span class="dim-text">随性玩家 vs 自律小卷王</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 视图 2：答题页 -->
+    <main class="view" id="viewQuiz">
+      <section class="quiz-card">
+        <div class="quiz-top">
+          <div class="quiz-progress-meta">
+            <span class="mono-tag" id="quizStepText">01 / 12</span>
+            <span class="quiz-dim-badge" id="quizDimBadge">维度一 · 社交能量</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+          <!-- 4枚实时基因胶囊 -->
+          <div class="gene-capsules" id="geneCapsules">
+            <div class="capsule" data-axis="SQ"><span class="cap-k">S/Q</span><span class="cap-v">?</span></div>
+            <div class="capsule" data-axis="WL"><span class="cap-k">W/L</span><span class="cap-v">?</span></div>
+            <div class="capsule" data-axis="HC"><span class="cap-k">H/C</span><span class="cap-v">?</span></div>
+            <div class="capsule" data-axis="FP"><span class="cap-k">F/P</span><span class="cap-v">?</span></div>
+          </div>
+        </div>
+
+        <div class="question-stage" id="questionStage">
+          <p class="question-scene" id="questionScene"></p>
+          <h2 class="question-title" id="questionTitle"></h2>
+          <div class="options-list" id="optionsList"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="ghost-btn" id="btnPrevQuestion">← 上一题</button>
+          <span class="quiz-hint">选最接近你第一反应的答案</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- 视图 3：基因推演加载页 -->
+    <main class="view" id="viewAnalyzing">
+      <section class="analyzing-card">
+        <div class="dna-loader" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <h2 class="analyzing-title" id="analyzingTitle">正在拼装宝宝基因档案…</h2>
+        <p class="analyzing-sub" id="analyzingSub">正在比对 4 个性格维度与隐性彩蛋</p>
+        <div class="analyzing-code mono-tag" id="analyzingCode">? - ? - ? - ?</div>
+      </section>
+    </main>
+
+    <!-- 视图 4：结果页 -->
+    <main class="view" id="viewResult">
+      <!-- 核心出生档案卡 -->
+      <article class="result-card" id="resultCertificate">
+        <div class="cert-topbar">
+          <div class="cert-serial">
+            <span class="mono-tag" id="resSerial">NO. BB-2026-0418</span>
+            <span class="cert-owner" id="resOwner">你的未来小孩档案</span>
+          </div>
+          <div class="cert-rarity" id="resRarity">稀有度 6.2%</div>
+        </div>
+
+        <div class="cert-hero">
+          <div class="cert-avatar-wrap">
+            <div class="cert-avatar" id="resAvatar"></div>
+            <div class="cert-stamp-ring" id="resFamilyStamp">创意玩乐派</div>
+          </div>
+
+          <div class="cert-headline">
+            <div class="cert-code-row">
+              <span class="cert-code" id="resCode">SWHF</span>
+              <span class="cert-gender-pill" id="resGenderPill">小棉袄 · 女孩</span>
+            </div>
+            <h1 class="cert-title" id="resTitle">剧组野生小导演</h1>
+            <p class="cert-oneliner" id="resOneLiner"></p>
+            <div class="cert-tags" id="resTags"></div>
+          </div>
+        </div>
+
+        <!-- 撕票虚线分割 -->
+        <div class="perforation" aria-hidden="true"></div>
+
+        <!-- 4 维 MBTI 对比滑轨 -->
+        <div class="cert-section">
+          <h3 class="section-label">四维基因倾向</h3>
+          <div class="bars-grid" id="resBars"></div>
+        </div>
+      </article>
+
+      <!-- 深度文字报告卡片 -->
+      <section class="report-grid">
+        <div class="report-card">
+          <div class="report-head">
+            <span class="report-icon">01</span>
+            <h3>性格底色 & 气质侧写</h3>
+          </div>
+          <p class="report-body" id="resPersonality"></p>
+          <p class="report-sub-note" id="resAppearance"></p>
+        </div>
+
+        <div class="report-card">
+          <div class="report-head">
+            <span class="report-icon">02</span>
+            <h3>5 岁时的经典名场面</h3>
+          </div>
+          <p class="report-body" id="resScene5"></p>
+        </div>
+
+        <div class="report-card">
+          <div class="report-head">
+            <span class="report-icon">03</span>
+            <h3>隐藏天赋 & 未来路线</h3>
+          </div>
+          <div class="career-chips" id="resCareers"></div>
+          <p class="report-body" id="resTalent"></p>
+        </div>
+
+        <div class="report-card">
+          <div class="report-head">
+            <span class="report-icon">04</span>
+            <h3>带娃避坑 & 亲子默契</h3>
+          </div>
+          <p class="report-body" id="resParenting"></p>
+          <div class="match-box" id="resChemistry"></div>
+        </div>
+      </section>
+
+      <!-- AI 专属推演彩蛋区 -->
+      <section class="ai-insight-card" id="aiInsightCard">
+        <div class="ai-insight-head">
+          <div>
+            <span class="mono-tag" id="aiSourceTag">LOCAL ENGINE · 实时结合你的 12 题回答</span>
+            <h3>专属小名 & 18 岁对你说的话</h3>
+          </div>
+          <button type="button" class="ghost-btn" id="btnRerunAi">用 AI 深度重写</button>
+        </div>
+
+        <div class="nicknames-row" id="resNicknames"></div>
+
+        <blockquote class="letter-quote" id="resFutureLetter"></blockquote>
+
+        <div class="ai-extra-block hidden" id="aiExtraBlock">
+          <div class="ai-extra-label">AI 结合你作答细节的专属毒舌/暖心点评</div>
+          <p class="ai-extra-text" id="aiExtraText"></p>
+        </div>
+        <p class="ai-error-note hidden" id="aiErrorNote"></p>
+      </section>
+
+      <!-- 底部行动条 -->
+      <section class="result-actions">
+        <button type="button" class="primary-btn" id="btnDownloadPoster">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>保存结果海报</span>
+        </button>
+        <button type="button" class="secondary-btn" id="btnCopyText">复制文字结果</button>
+        <button type="button" class="ghost-btn" id="btnResultDex">看看其他 15 种小孩</button>
+        <button type="button" class="ghost-btn" id="btnRetake">再测一次</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗 1：16 型全图鉴 -->
+  <div class="modal-backdrop hidden" id="modalDex" role="dialog" aria-modal="true" aria-labelledby="dexTitle">
+    <div class="modal-sheet modal-large">
+      <div class="modal-head">
+        <div>
+          <span class="mono-tag">ALL 16 PROFILES</span>
+          <h2 id="dexTitle">16 型未来小孩图鉴</h2>
+        </div>
+        <button type="button" class="icon-close" data-close="modalDex" aria-label="关闭">×</button>
+      </div>
+      <div class="dex-filters" id="dexFilters">
+        <button type="button" class="filter-chip active" data-family="all">全部 16 型</button>
+        <button type="button" class="filter-chip" data-family="playful">创意玩乐派</button>
+        <button type="button" class="filter-chip" data-family="warm">温柔治愈系</button>
+        <button type="button" class="filter-chip" data-family="sharp">冷静智囊团</button>
+        <button type="button" class="filter-chip" data-family="rebel">反骨先锋派</button>
+      </div>
+      <div class="dex-grid" id="dexGrid"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：AI 引擎设置 -->
+  <div class="modal-backdrop hidden" id="modalAi" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="mono-tag">OPTIONAL AI ENGINE</span>
+          <h2 id="aiModalTitle">接入大模型深度推演（选填）</h2>
+        </div>
+        <button type="button" class="icon-close" data-close="modalAi" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-intro">
+        不配置也能完整使用（默认内置 16 型精写文案 + 回答动态组合）。如果你有 OpenAI / DeepSeek / 通义千问 / 豆包等兼容接口，填在这里后，结果页会结合你的每一题作答实时生成专属评语。配置仅保存在你当前浏览器本地。
+      </p>
+      <div class="form-stack">
+        <label class="toggle-row">
+          <input type="checkbox" id="aiEnabled" />
+          <span>测完自动调用 AI 生成专属深度评语</span>
+        </label>
+        <label class="field">
+          <span class="field-label">快捷预设</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-preset="deepseek">DeepSeek</button>
+            <button type="button" class="preset-btn" data-preset="qwen">通义千问</button>
+            <button type="button" class="preset-btn" data-preset="openai">OpenAI</button>
+          </div>
+        </label>
+        <label class="field">
+          <span class="field-label">接口地址（Base URL，含 /chat/completions）</span>
+          <input type="url" id="aiEndpoint" placeholder="https://api.deepseek.com/v1/chat/completions" />
+        </label>
+        <label class="field">
+          <span class="field-label">模型名称（Model）</span>
+          <input type="text" id="aiModel" placeholder="deepseek-chat" />
+        </label>
+        <label class="field">
+          <span class="field-label">API Key</span>
+          <input type="password" id="aiKey" placeholder="sk-..." />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="btnClearAi">清空配置</button>
+        <button type="button" class="primary-btn" id="btnSaveAi">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：海报预览与下载 -->
+  <div class="modal-backdrop hidden" id="modalPoster" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-sheet modal-poster">
+      <div class="modal-head">
+        <div>
+          <span class="mono-tag">SHARE POSTER · PNG</span>
+          <h2 id="posterModalTitle">宝宝出生档案海报</h2>
+        </div>
+        <button type="button" class="icon-close" data-close="modalPoster" aria-label="关闭">×</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" alt="未来宝宝测试结果海报" />
+      </div>
+      <div class="modal-actions">
+        <span class="poster-tip">手机端可直接长按图片保存，电脑端点击下方下载</span>
+        <button type="button" class="primary-btn" id="btnConfirmDownload">下载高清图片</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
