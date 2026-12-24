@@ -643,11 +643,84 @@ window.BABY_DATA = (function () {
     `;
   }
 
+  // 高清专属动漫头像映射（支持男宝 / 女宝分别匹配；补齐更多女宝图后直接往 girl 表里填入对应文件即可）
+  const AVATAR_BOY_MAP = {
+    SWHF: "assets/avatars/SWHF.jpg",
+    SWHP: "assets/avatars/SWHF.jpg",
+    SWCF: "assets/avatars/SWCF.jpg",
+    SWCP: "assets/avatars/SWCP.jpg",
+    SLHF: "assets/avatars/SLHF.jpg",
+    SLHP: "assets/avatars/SLHP.jpg",
+    SLCF: "assets/avatars/SLCF.jpg",
+    SLCP: "assets/avatars/SLCP.jpg",
+    QWHF: "assets/avatars/SLHF.jpg",
+    QWHP: "assets/avatars/SLHF.jpg",
+    QWCF: "assets/avatars/SWCF.jpg",
+    QWCP: "assets/avatars/QLCP.jpg",
+    QLHF: "assets/avatars/SLHF.jpg",
+    QLHP: "assets/avatars/SLHP.jpg",
+    QLCF: "assets/avatars/SLCF.jpg",
+    QLCP: "assets/avatars/QLCP.jpg"
+  };
+
+  const AVATAR_GIRL_MAP = {
+    SWHF: "assets/avatars/SWHP.jpg",
+    SWHP: "assets/avatars/SWHP.jpg",
+    SWCF: "assets/avatars/SWHP.jpg",
+    SWCP: "assets/avatars/SWHP.jpg",
+    SLHF: "assets/avatars/QWHF.jpg",
+    SLHP: "assets/avatars/SWHP.jpg",
+    SLCF: "assets/avatars/SWHP.jpg",
+    SLCP: "assets/avatars/QWHF.jpg",
+    QWHF: "assets/avatars/QWHF.jpg",
+    QWHP: "assets/avatars/QWHF.jpg",
+    QWCF: "assets/avatars/SWHP.jpg",
+    QWCP: "assets/avatars/QWHF.jpg",
+    QLHF: "assets/avatars/QWHF.jpg",
+    QLHP: "assets/avatars/QWHF.jpg",
+    QLCF: "assets/avatars/SWHP.jpg",
+    QLCP: "assets/avatars/QWHF.jpg"
+  };
+
+  // 默认图鉴展示（保持 10 型独立原图优先展示）
+  const AVATAR_IMAGE_MAP = {
+    SWHF: "assets/avatars/SWHF.jpg",
+    SWHP: "assets/avatars/SWHP.jpg",
+    SWCF: "assets/avatars/SWCF.jpg",
+    SWCP: "assets/avatars/SWCP.jpg",
+    SLHF: "assets/avatars/SLHF.jpg",
+    SLHP: "assets/avatars/SLHP.jpg",
+    SLCF: "assets/avatars/SLCF.jpg",
+    SLCP: "assets/avatars/SLCP.jpg",
+    QWHF: "assets/avatars/QWHF.jpg",
+    QWHP: "assets/avatars/QWHF.jpg",
+    QWCF: "assets/avatars/SWCF.jpg",
+    QWCP: "assets/avatars/QLCP.jpg",
+    QLHF: "assets/avatars/SLHF.jpg",
+    QLHP: "assets/avatars/SLHP.jpg",
+    QLCF: "assets/avatars/SLCF.jpg",
+    QLCP: "assets/avatars/QLCP.jpg"
+  };
+
+  function getAvatarSrc(code, genderKey) {
+    if (genderKey === "girl") return AVATAR_GIRL_MAP[code] || AVATAR_IMAGE_MAP.QWHF;
+    if (genderKey === "boy") return AVATAR_BOY_MAP[code] || AVATAR_IMAGE_MAP.SWHF;
+    return AVATAR_IMAGE_MAP[code] || AVATAR_IMAGE_MAP.SWHF;
+  }
+
+  function renderAvatarHTML(code, genderKey) {
+    const profile = PROFILES[code] || PROFILES.SWHF;
+    const src = getAvatarSrc(code, genderKey);
+    return `<img class="avatar-img" src="${src}" alt="${profile.title}" loading="eager" />`;
+  }
+
   return {
     FAMILIES,
     AXES,
     QUESTIONS,
     PROFILES,
+    getAvatarSrc,
+    renderAvatarHTML,
     renderAvatarSVG
   };
 })();

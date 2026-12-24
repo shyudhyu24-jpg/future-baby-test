@@ -3,7 +3,7 @@
  * ============================================================ */
 
 (function () {
-  const { FAMILIES, AXES, QUESTIONS, PROFILES, renderAvatarSVG } = window.BABY_DATA;
+  const { FAMILIES, AXES, QUESTIONS, PROFILES, getAvatarSrc, renderAvatarHTML, renderAvatarSVG } = window.BABY_DATA;
 
   const AI_STORAGE_KEY = "future_baby_ai_config_v1";
   const PREVIEW_CODES = ["SWHF", "QWHF", "SWCP", "QLCP"];
@@ -287,7 +287,7 @@
 
     el.previewCode.textContent = code;
     el.previewCode.style.color = fam.color;
-    el.previewAvatar.innerHTML = renderAvatarSVG(code);
+    el.previewAvatar.innerHTML = renderAvatarHTML(code);
     el.previewTitle.textContent = profile.title;
     el.previewQuote.textContent = `“${profile.oneLiner}”`;
     el.previewTags.innerHTML = profile.tags.map((t) => `<span class="mini-tag">#${t}</span>`).join("");
@@ -550,7 +550,7 @@
     el.resSerial.textContent = serial;
     el.resOwner.textContent = ownerText;
     el.resRarity.textContent = `稀有度 ${profile.rarity}`;
-    el.resAvatar.innerHTML = renderAvatarSVG(code);
+    el.resAvatar.innerHTML = renderAvatarHTML(code, gender.key);
     el.resFamilyStamp.textContent = family.name;
     el.resCode.textContent = code;
     el.resGenderPill.textContent = gender.label;
@@ -771,7 +771,7 @@ ${answersSummary}
         const fam = FAMILIES[p.family];
         return `
           <button type="button" class="dex-item" data-code="${p.code}">
-            <div class="dex-avatar" style="background:${fam.soft}">${renderAvatarSVG(p.code)}</div>
+            <div class="dex-avatar" style="background:${fam.soft}">${renderAvatarHTML(p.code)}</div>
             <div class="dex-meta">
               <div class="dex-code" style="color:${fam.color}">${p.code} · ${fam.name}</div>
               <div class="dex-name">${p.title}</div>
@@ -1012,22 +1012,49 @@ ${answersSummary}
       const stW = ctx.measureText(stamp).width;
       ctx.fillText(stamp, cx + cw - 42 - stW, cy + ch - 34);
 
-      // 把 SVG 头像转成 Image 绘制到左侧头像框
-      const svgStr = renderAvatarSVG(res.code);
-      const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(svgBlob);
+      // 绘制圆角动漫头像到左侧头像框（按男宝/女宝自动选对应动漫图，加载失败自动回退 SVG）
+      const avatarUrl = getAvatarSrc(res.code, res.gender.key);
+      const drawClippedAvatar = (imageEl) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(cx + 42, cy + 178, 196, 196, 30);
+        ctx.clip();
+        ctx.drawImage(imageEl, cx + 42, cy + 178, 196, 196);
+        ctx.restore();
+        drawRoundRect(ctx, cx + 42, cy + 178, 196, 196, 30, null, "#D8E0EA", 2.5);
+      };
+
       const img = new Image();
+      img.crossOrigin = "anonymous";
       img.onload = () => {
-        drawRoundRect(ctx, cx + 42, cy + 178, 196, 196, 30, themeSoft, "#D8E0EA", 2);
-        ctx.drawImage(img, cx + 52, cy + 188, 176, 176);
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/png"));
+        try {
+          drawClippedAvatar(img);
+          resolve(canvas.toDataURL("image/png"));
+        } catch {
+          fallbackSvgAvatar();
+        }
       };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/png"));
-      };
-      img.src = url;
+      img.onerror = () => fallbackSvgAvatar();
+
+      function fallbackSvgAvatar() {
+        const svgStr = renderAvatarSVG(res.code);
+        const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        const fbImg = new Image();
+        fbImg.onload = () => {
+          drawRoundRect(ctx, cx + 42, cy + 178, 196, 196, 30, themeSoft, "#D8E0EA", 2);
+          ctx.drawImage(fbImg, cx + 52, cy + 188, 176, 176);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        fbImg.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        fbImg.src = url;
+      }
+
+      img.src = avatarUrl;
     });
   }
 
