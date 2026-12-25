@@ -643,7 +643,7 @@ window.BABY_DATA = (function () {
     `;
   }
 
-  // 高清专属动漫头像映射（支持男宝 / 女宝分别匹配；补齐更多女宝图后直接往 girl 表里填入对应文件即可）
+  // 高清专属动漫头像映射（共 16 张独立原图：8 男 + 8 女，4 大风格家族严格 1:1 男女平衡）
   const AVATAR_BOY_MAP = {
     SWHF: "assets/avatars/SWHF.jpg",
     SWHP: "assets/avatars/SWHF.jpg",
@@ -666,40 +666,40 @@ window.BABY_DATA = (function () {
   const AVATAR_GIRL_MAP = {
     SWHF: "assets/avatars/SWHP.jpg",
     SWHP: "assets/avatars/SWHP.jpg",
-    SWCF: "assets/avatars/SWHP.jpg",
-    SWCP: "assets/avatars/SWHP.jpg",
+    SWCF: "assets/avatars/QWCF-girl.jpg",
+    SWCP: "assets/avatars/SWCP-girl.jpg",
     SLHF: "assets/avatars/QWHF.jpg",
-    SLHP: "assets/avatars/SWHP.jpg",
-    SLCF: "assets/avatars/SWHP.jpg",
-    SLCP: "assets/avatars/QWHF.jpg",
+    SLHP: "assets/avatars/QLCP-girl.jpg",
+    SLCF: "assets/avatars/SLCF-girl.jpg",
+    SLCP: "assets/avatars/QWCP-girl.jpg",
     QWHF: "assets/avatars/QWHF.jpg",
     QWHP: "assets/avatars/QWHF.jpg",
-    QWCF: "assets/avatars/SWHP.jpg",
-    QWCP: "assets/avatars/QWHF.jpg",
+    QWCF: "assets/avatars/QWCF-girl.jpg",
+    QWCP: "assets/avatars/QWCP-girl.jpg",
     QLHF: "assets/avatars/QWHF.jpg",
-    QLHP: "assets/avatars/QWHF.jpg",
-    QLCF: "assets/avatars/SWHP.jpg",
-    QLCP: "assets/avatars/QWHF.jpg"
+    QLHP: "assets/avatars/QLCP-girl.jpg",
+    QLCF: "assets/avatars/QLCF-girl.jpg",
+    QLCP: "assets/avatars/QLCP-girl.jpg"
   };
 
-  // 默认图鉴展示（保持 10 型独立原图优先展示）
+  // 默认 16 型图鉴展示（严格 8 男 + 8 女，4 大风格男女平衡）
   const AVATAR_IMAGE_MAP = {
-    SWHF: "assets/avatars/SWHF.jpg",
-    SWHP: "assets/avatars/SWHP.jpg",
-    SWCF: "assets/avatars/SWCF.jpg",
-    SWCP: "assets/avatars/SWCP.jpg",
-    SLHF: "assets/avatars/SLHF.jpg",
-    SLHP: "assets/avatars/SLHP.jpg",
-    SLCF: "assets/avatars/SLCF.jpg",
-    SLCP: "assets/avatars/SLCP.jpg",
-    QWHF: "assets/avatars/QWHF.jpg",
-    QWHP: "assets/avatars/QWHF.jpg",
-    QWCF: "assets/avatars/SWCF.jpg",
-    QWCP: "assets/avatars/QLCP.jpg",
-    QLHF: "assets/avatars/SLHF.jpg",
-    QLHP: "assets/avatars/SLHP.jpg",
-    QLCF: "assets/avatars/SLCF.jpg",
-    QLCP: "assets/avatars/QLCP.jpg"
+    SWHF: "assets/avatars/SWHF.jpg",       // 创意玩乐 · 男
+    SWHP: "assets/avatars/SWHP.jpg",       // 创意玩乐 · 女
+    SWCF: "assets/avatars/SWCF.jpg",       // 反骨先锋 · 男
+    SWCP: "assets/avatars/SWCP.jpg",       // 反骨先锋 · 男
+    SLHF: "assets/avatars/SLHF.jpg",       // 温柔治愈 · 男
+    SLHP: "assets/avatars/SLHP.jpg",       // 冷静智囊 · 男
+    SLCF: "assets/avatars/SLCF-girl.jpg",  // 反骨先锋 · 女
+    SLCP: "assets/avatars/SLCP.jpg",       // 冷静智囊 · 男
+    QWHF: "assets/avatars/QWHF.jpg",       // 温柔治愈 · 女
+    QWHP: "assets/avatars/SWCP-girl.jpg",  // 女
+    QWCF: "assets/avatars/QWCF-girl.jpg",  // 反骨先锋 · 女
+    QWCP: "assets/avatars/QWCP-girl.jpg",  // 冷静智囊 · 女
+    QLHF: "assets/avatars/QWHF.jpg",       // 温柔治愈 · 女
+    QLHP: "assets/avatars/QLCP-girl.jpg",  // 女
+    QLCF: "assets/avatars/QLCF-girl.jpg",  // 冷静智囊 · 女
+    QLCP: "assets/avatars/QLCP.jpg"        // 冷静智囊 · 男
   };
 
   function getAvatarSrc(code, genderKey) {
